@@ -165,15 +165,15 @@ def render_svg(user):
 
   <!-- Left Title with waya.ink blockquote rose bar -->
   <rect x="38" y="27" width="3.5" height="16" rx="1.75" fill="{QUOTE_BAR}"/>
-  <text x="50" y="40" fill="{LAMP}" font-family="{font_stack}" font-size="15.5" font-weight="700" letter-spacing="0.4">
-    Oven Telemetry · 烤箱读数
+  <text x="50" y="40" fill="{LAMP}" font-family="{font_stack}" font-size="15.5" font-weight="700" letter-spacing="0.3">
+    Oven Telemetry
   </text>
   {"".join(stat_svg)}
 
   <!-- Right Title with waya.ink blockquote rose bar -->
   <rect x="488" y="27" width="3.5" height="16" rx="1.75" fill="{QUOTE_BAR}"/>
-  <text x="500" y="40" fill="{LAMP}" font-family="{font_stack}" font-size="15.5" font-weight="700" letter-spacing="0.4">
-    Ingredients · 常用语言
+  <text x="500" y="40" fill="{LAMP}" font-family="{font_stack}" font-size="15.5" font-weight="700" letter-spacing="0.3">
+    Most Used Languages
   </text>
   <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="10" rx="5" fill="#1a1317" stroke="{EDGE}" stroke-width="0.75"/>
   <g clip-path="url(#barClip)">
