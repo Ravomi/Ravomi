@@ -27,7 +27,9 @@ jobs:
 
       - name: Push to output branch
         run: |
-          cd dist
+          mkdir -p /tmp/snake-out
+          cp dist/*.svg /tmp/snake-out/
+          cd /tmp/snake-out
           git init -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
