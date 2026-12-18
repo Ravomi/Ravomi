@@ -1,35 +1,34 @@
 <div align="center">
+  <a href="https://waya.ink">
+    <img src="./assets/bakery-banner.png" alt="Waya's Bakery & Lab" width="100%" />
+  </a>
+</div>
 
-<a href="https://waya.ink">
-  <img src="./assets/bakery-banner.svg" alt="Waya's Bakery & Lab Banner" width="100%" />
-</a>
+<div align="center">
 
-<br/><br/>
+### Waya (`Ravomi`) · Waya's Bakery & Lab
 
-<a href="https://waya.ink">
-  <img src="https://img.shields.io/badge/Waya's_Bakery-waya.ink-f59e0b?style=for-the-badge&logo=ghost&logoColor=120f1d" alt="Waya's Bakery" />
-</a>
-<a href="https://github.com/Arcraven">
-  <img src="https://img.shields.io/badge/Org-Arcraven-818cf8?style=for-the-badge&logo=github&logoColor=120f1d" alt="Arcraven" />
-</a>
-<img src="https://img.shields.io/badge/Rust-Systems-ea580c?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
-<img src="https://img.shields.io/badge/TypeScript-Tools-6366f1?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-<img src="https://img.shields.io/badge/Python-AI_&_Spiking-fbbf24?style=for-the-badge&logo=python&logoColor=120f1d" alt="Python" />
-<img src="https://img.shields.io/badge/Linux-PipeWire_&_Embedded-a855f7?style=for-the-badge&logo=linux&logoColor=white" alt="Linux" />
+Baking **Rust systems**, **AI agent workflows**, and **embedded tools** @ **[Arcraven](https://github.com/Arcraven)**
+
+<p>
+  <a href="https://waya.ink"><img src="https://img.shields.io/badge/Blog-waya.ink-f59e0b?style=flat-square&labelColor=181424" alt="waya.ink" /></a>
+  <a href="https://github.com/Arcraven"><img src="https://img.shields.io/badge/Org-Arcraven-818cf8?style=flat-square&labelColor=181424" alt="Arcraven" /></a>
+  <img src="https://img.shields.io/badge/Stack-Rust_%C2%B7_TypeScript_%C2%B7_Python_%C2%B7_C-3b2d54?style=flat-square&labelColor=181424" alt="Tech Stack" />
+</p>
 
 </div>
 
-<br/>
+---
 
-## 🍞 Today's Menu · 今日出炉
+## 🍞 Today's Menu
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### 🥐 Signature Bakes（系统与桌面 / 嵌入式）
+**🥐 Signature Bakes**
 
-- **[OpenDolby](https://github.com/Ravomi/OpenDolby)** ⭐  
+- **[OpenDolby](https://github.com/Ravomi/OpenDolby)**  
   Experimental Linux PipeWire speaker DSP & native GPUI-Kit control panel.
 - **[Mio](https://github.com/Ravomi/Mio)**  
   Zero-heap, `no_std` Rust UI engine for embedded systems, derived from CPUI.
@@ -39,20 +38,20 @@
 </td>
 <td width="50%" valign="top">
 
-### 🧪 Experimental Dough（AI & Agent 工作流）
+**🧪 Experimental Dough**
 
 - **[soma](https://github.com/Ravomi/soma)**  
   从零训练脉冲语言模型 · A small recurrent spiking language model in PyTorch.
 - **[elephant-goldfish-model](https://github.com/Ravomi/elephant-goldfish-model)**  
   Open-source skills for designing and reviewing software with AI agents.
 - **[Waya's Bakery (Blog)](https://github.com/Ravomi/Blog)** · [waya.ink](https://waya.ink)  
-  🍞 Personal blog, architecture notes & essays.
+  Personal blog, architecture notes & essays.
 
 </td>
 </tr>
 </table>
 
-<br/>
+---
 
 ## 📊 Oven Telemetry
 
@@ -60,9 +59,7 @@
   <img src="https://raw.githubusercontent.com/Ravomi/Ravomi/output/oven-telemetry.svg" alt="Ravomi Oven Telemetry" width="100%" />
 </div>
 
-<br/>
-
-## 🐍 Midnight Snack · 贡献贪吃蛇
+## 🐍 Midnight Snack
 
 <div align="center">
   <picture>
@@ -72,10 +69,8 @@
   </picture>
 </div>
 
-<br/>
-
 <details>
-<summary>🧾 打开今日烘焙小票 · Secret Bakery Receipt &amp; Cat Mascot</summary>
+<summary>🧾 打开今日烘焙小票 · Bakery Receipt</summary>
 
 ```text
 =========================================
