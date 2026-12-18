@@ -57,8 +57,7 @@
 ## 📊 Oven Telemetry
 
 <div align="center">
-  <img height="175" src="https://github-readme-stats.vercel.app/api?username=Ravomi&show_icons=true&hide_rank=true&include_all_commits=true&hide_border=true&bg_color=181424&title_color=fbbf24&text_color=cbd5e1&icon_color=a78bfa&border_radius=12" alt="Ravomi GitHub Stats" />
-  <img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ravomi&layout=compact&hide_border=true&bg_color=181424&title_color=fbbf24&text_color=cbd5e1&border_radius=12" alt="Top Languages" />
+  <img src="https://raw.githubusercontent.com/Ravomi/Ravomi/output/oven-telemetry.svg" alt="Ravomi Oven Telemetry" width="100%" />
 </div>
 
 <br/>
