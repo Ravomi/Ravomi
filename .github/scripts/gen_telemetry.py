@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a custom Oven Telemetry SVG card using GitHub GraphQL API."""
+"""Generate a waya.ink-themed Oven Telemetry SVG card using GitHub GraphQL API."""
 
 import html
 import json
@@ -8,6 +8,19 @@ import urllib.request
 
 OWNER = os.environ.get("GITHUB_REPOSITORY_OWNER", "Ravomi")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
+
+# Exact waya.ink palette (--night, --panel, --edge, --ink, --lamp, --rose, --muted)
+NIGHT = "#21191e"
+PANEL = "#30252a"
+EDGE = "#513b40"
+INK = "#ffede0"
+LAMP = "#ffd299"
+ROSE = "#ffa2a5"
+QUOTE_BAR = "#b65c68"
+MUTED = "#d0b6b2"
+
+# Warm harmonious language accents blended with GitHub language identity
+WARM_FALLBACKS = ["#ffd299", "#ffa2a5", "#e89a7c", "#d68a98", "#c4a7e7"]
 
 QUERY = """
 query($login: String!) {
@@ -45,7 +58,7 @@ def fetch_stats():
         headers={
             "Authorization": f"Bearer {TOKEN}",
             "Content-Type": "application/json",
-            "User-Agent": "ravomi-telemetry-gen",
+            "User-Agent": "waya-bakery-telemetry",
         },
         method="POST",
     )
@@ -70,88 +83,99 @@ def render_svg(user):
     for repo in repos:
         for edge in repo["languages"]["edges"]:
             name = edge["node"]["name"]
-            color = edge["node"]["color"] or "#94a3b8"
+            color = edge["node"]["color"]
             lang_totals[name] = lang_totals.get(name, 0) + edge["size"]
-            lang_colors[name] = color
+            if color:
+                lang_colors[name] = color
 
     total_bytes = sum(lang_totals.values()) or 1
     top_langs = sorted(lang_totals.items(), key=lambda x: x[1], reverse=True)[:5]
 
-    # Build stacked language bar (width = 360)
-    bar_x = 492
-    bar_y = 66
-    bar_w = 360
+    font_stack = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif"
+    mono_stack = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+
+    # Stacked language bar
+    bar_x = 488
+    bar_y = 68
+    bar_w = 372
     bar_segments = []
     cur_x = bar_x
     for idx, (name, size) in enumerate(top_langs):
         w = (size / total_bytes) * bar_w
         if idx == len(top_langs) - 1:
             w = (bar_x + bar_w) - cur_x
-        color = lang_colors.get(name, "#94a3b8")
+        color = lang_colors.get(name) or WARM_FALLBACKS[idx % len(WARM_FALLBACKS)]
         bar_segments.append(
-            f'<rect x="{cur_x:.2f}" y="{bar_y}" width="{max(w, 1.5):.2f}" height="10" fill="{color}"/>'
+            f'<rect x="{cur_x:.2f}" y="{bar_y}" width="{max(w, 2.0):.2f}" height="10" fill="{color}"/>'
         )
         cur_x += w
 
-    # Build language legend items (2 columns)
+    # Language legend (2 columns)
     legend_items = []
     for idx, (name, size) in enumerate(top_langs):
         pct = (size / total_bytes) * 100
         col = idx % 2
         row = idx // 2
-        lx = 492 + col * 185
-        ly = 102 + row * 26
-        color = lang_colors.get(name, "#94a3b8")
+        lx = 488 + col * 188
+        ly = 105 + row * 26
+        color = lang_colors.get(name) or WARM_FALLBACKS[idx % len(WARM_FALLBACKS)]
         safe_name = html.escape(name)
         legend_items.append(
             f'<circle cx="{lx + 5}" cy="{ly - 4}" r="4.5" fill="{color}"/>'
-            f'<text x="{lx + 16}" y="{ly}" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="13">'
-            f'{safe_name} <tspan fill="#94a3b8">{pct:.1f}%</tspan></text>'
+            f'<text x="{lx + 16}" y="{ly}" fill="{INK}" font-family="{font_stack}" font-size="13">'
+            f'{safe_name} <tspan fill="{MUTED}">{pct:.1f}%</tspan></text>'
         )
 
     stats_rows = [
-        ("★", "Total Stars Earned", str(total_stars), "#fbbf24"),
-        ("⚡", "Commits (This Year)", str(commits), "#34d399"),
-        ("⎇", "Pull Requests", str(prs), "#a78bfa"),
-        ("◈", "Issues &amp; Repos", f"{issues} / {total_repos}", "#f472b6"),
+        ("★", "Stars Earned", str(total_stars), LAMP),
+        ("✦", "Commits (This Year)", str(commits), ROSE),
+        ("⎇", "Pull Requests", str(prs), LAMP),
+        ("◈", "Issues / Repositories", f"{issues} / {total_repos}", MUTED),
     ]
     stat_svg = []
     for idx, (icon, label, val, color) in enumerate(stats_rows):
-        y = 74 + idx * 27
+        y = 76 + idx * 27
         stat_svg.append(
-            f'<text x="36" y="{y}" fill="{color}" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="14" font-weight="700">{icon}</text>'
-            f'<text x="60" y="{y}" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="13.5">{label}</text>'
-            f'<text x="395" y="{y}" text-anchor="end" fill="#fef3c7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">{html.escape(val)}</text>'
+            f'<text x="38" y="{y}" fill="{color}" font-family="{font_stack}" font-size="13.5" font-weight="700">{icon}</text>'
+            f'<text x="62" y="{y}" fill="{MUTED}" font-family="{font_stack}" font-size="13.5">{label}</text>'
+            f'<text x="406" y="{y}" text-anchor="end" fill="{INK}" font-family="{mono_stack}" font-size="14" font-weight="700">{html.escape(val)}</text>'
         )
 
-    return f"""<svg width="900" height="190" viewBox="0 0 900 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+    return f"""<svg width="900" height="192" viewBox="0 0 900 192" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="cardBg" x1="0" y1="0" x2="900" y2="190" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#14101f"/>
-      <stop offset="100%" stop-color="#1f172d"/>
+    <linearGradient id="wayaCard" x1="0" y1="0" x2="900" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{NIGHT}"/>
+      <stop offset="100%" stop-color="{PANEL}"/>
     </linearGradient>
+    <radialGradient id="lampWarmth" cx="0.92" cy="0.18" r="0.55">
+      <stop offset="0%" stop-color="{LAMP}" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="{NIGHT}" stop-opacity="0"/>
+    </radialGradient>
     <clipPath id="barClip">
       <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="10" rx="5"/>
     </clipPath>
   </defs>
 
-  <rect width="900" height="190" rx="16" fill="url(#cardBg)"/>
-  <rect x="0.75" y="0.75" width="898.5" height="188.5" rx="15.25" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5"/>
+  <rect width="900" height="192" rx="12" fill="url(#wayaCard)"/>
+  <rect width="900" height="192" rx="12" fill="url(#lampWarmth)"/>
+  <rect x="0.75" y="0.75" width="898.5" height="190.5" rx="11.25" stroke="{EDGE}" stroke-width="1.5"/>
 
-  <!-- Divider -->
-  <line x1="445" y1="26" x2="445" y2="164" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <!-- Center Divider -->
+  <line x1="448" y1="26" x2="448" y2="166" stroke="{EDGE}" stroke-width="1"/>
 
-  <!-- Left: GitHub Telemetry -->
-  <text x="36" y="40" fill="#fbbf24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">
-    {html.escape(OWNER)}'s Oven Telemetry
+  <!-- Left Title with waya.ink blockquote rose bar -->
+  <rect x="38" y="27" width="3.5" height="16" rx="1.75" fill="{QUOTE_BAR}"/>
+  <text x="50" y="40" fill="{LAMP}" font-family="{font_stack}" font-size="15.5" font-weight="700" letter-spacing="0.4">
+    Oven Telemetry · 烤箱读数
   </text>
   {"".join(stat_svg)}
 
-  <!-- Right: Top Languages -->
-  <text x="492" y="40" fill="#fbbf24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">
-    Most Used Languages
+  <!-- Right Title with waya.ink blockquote rose bar -->
+  <rect x="488" y="27" width="3.5" height="16" rx="1.75" fill="{QUOTE_BAR}"/>
+  <text x="500" y="40" fill="{LAMP}" font-family="{font_stack}" font-size="15.5" font-weight="700" letter-spacing="0.4">
+    Ingredients · 常用语言
   </text>
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="10" rx="5" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="10" rx="5" fill="#1a1317" stroke="{EDGE}" stroke-width="0.75"/>
   <g clip-path="url(#barClip)">
     {"".join(bar_segments)}
   </g>

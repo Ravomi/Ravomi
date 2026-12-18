@@ -20,13 +20,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate github-contribution-grid-snake.svg
+      - name: Generate waya.ink-themed contribution snake
         uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+            dist/github-contribution-grid-snake.svg?color_snake=#b65c68&color_dots=#f5ebe6,#e8cfc8,#d69f9a,#c97a63,#b65c68
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#ffd299&color_dots=#261d22,#513b40,#8a4b55,#c97a63,#ffa2a5
 
       - name: Generate oven-telemetry.svg
         env:
@@ -42,6 +42,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -m "chore: update contribution snake and telemetry svg"
+          git commit -m "chore: update waya.ink-themed snake and telemetry svg"
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin output
