@@ -1,0 +1,40 @@
+<svg width="900" height="192" viewBox="0 0 900 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wayaCard" x1="0" y1="0" x2="900" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#21191e"/>
+      <stop offset="100%" stop-color="#30252a"/>
+    </linearGradient>
+    <radialGradient id="lampWarmth" cx="0.92" cy="0.18" r="0.55">
+      <stop offset="0%" stop-color="#ffd299" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#21191e" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="barClip">
+      <rect x="488" y="68" width="372" height="10" rx="5"/>
+    </clipPath>
+  </defs>
+
+  <rect width="900" height="192" rx="12" fill="url(#wayaCard)"/>
+  <rect width="900" height="192" rx="12" fill="url(#lampWarmth)"/>
+  <rect x="0.75" y="0.75" width="898.5" height="190.5" rx="11.25" stroke="#513b40" stroke-width="1.5"/>
+
+  <!-- Center Divider -->
+  <line x1="448" y1="26" x2="448" y2="166" stroke="#513b40" stroke-width="1"/>
+
+  <!-- Left Title with waya.ink blockquote rose bar -->
+  <rect x="38" y="27" width="3.5" height="16" rx="1.75" fill="#b65c68"/>
+  <text x="50" y="40" fill="#ffd299" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.5" font-weight="700" letter-spacing="0.3">
+    Oven Telemetry
+  </text>
+  <text x="38" y="76" fill="#ffd299" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700">★</text><text x="62" y="76" fill="#d0b6b2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.5">Stars Earned</text><text x="406" y="76" text-anchor="end" fill="#ffede0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">14</text><text x="38" y="103" fill="#ffa2a5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700">✦</text><text x="62" y="103" fill="#d0b6b2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.5">Commits (This Year)</text><text x="406" y="103" text-anchor="end" fill="#ffede0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">106</text><text x="38" y="130" fill="#ffd299" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700">⎇</text><text x="62" y="130" fill="#d0b6b2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.5">Pull Requests</text><text x="406" y="130" text-anchor="end" fill="#ffede0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">51</text><text x="38" y="157" fill="#d0b6b2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700">◈</text><text x="62" y="157" fill="#d0b6b2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.5">Issues / Repositories</text><text x="406" y="157" text-anchor="end" fill="#ffede0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">125 / 9</text>
+
+  <!-- Right Title with waya.ink blockquote rose bar -->
+  <rect x="488" y="27" width="3.5" height="16" rx="1.75" fill="#b65c68"/>
+  <text x="500" y="40" fill="#ffd299" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15.5" font-weight="700" letter-spacing="0.3">
+    Most Used Languages
+  </text>
+  <rect x="488" y="68" width="372" height="10" rx="5" fill="#1a1317" stroke="#513b40" stroke-width="0.75"/>
+  <g clip-path="url(#barClip)">
+    <rect x="488.00" y="68" width="244.68" height="10" fill="#dea584"/><rect x="732.68" y="68" width="93.05" height="10" fill="#f1e05a"/><rect x="825.73" y="68" width="18.16" height="10" fill="#3572A5"/><rect x="843.89" y="68" width="7.41" height="10" fill="#3178c6"/><rect x="851.30" y="68" width="8.70" height="10" fill="#663399"/>
+  </g>
+  <circle cx="493" cy="101" r="4.5" fill="#dea584"/><text x="504" y="105" fill="#ffede0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13">Rust <tspan fill="#d0b6b2">65.8%</tspan></text><circle cx="681" cy="101" r="4.5" fill="#f1e05a"/><text x="692" y="105" fill="#ffede0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13">JavaScript <tspan fill="#d0b6b2">25.0%</tspan></text><circle cx="493" cy="127" r="4.5" fill="#3572A5"/><text x="504" y="131" fill="#ffede0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13">Python <tspan fill="#d0b6b2">4.9%</tspan></text><circle cx="681" cy="127" r="4.5" fill="#3178c6"/><text x="692" y="131" fill="#ffede0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13">TypeScript <tspan fill="#d0b6b2">2.0%</tspan></text><circle cx="493" cy="153" r="4.5" fill="#663399"/><text x="504" y="157" fill="#ffede0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13">CSS <tspan fill="#d0b6b2">1.1%</tspan></text>
+</svg>
